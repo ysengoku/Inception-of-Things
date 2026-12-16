@@ -9,7 +9,7 @@ VM_BOX_URL = "https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/x8
 VM_BOX_CHECKSUM = "19635c83a2b4f78b9cc04ac57aee9677f96ea5cb4f88938b9374b82d92c0bfa8"
 VM_BOX_CHECKSUM_TYPE = "sha256"
 
-USERNAME = ENV["USER"] || "yusengok"
+USERNAME = "yusengok"
 SERVER_NAME = "#{USERNAME}S"
 WORKER_NAME = "#{USERNAME}SW"
 SERVER_IP = "192.168.56.110"

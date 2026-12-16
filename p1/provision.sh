@@ -14,6 +14,7 @@ fi
 case "$ROLE" in
     server)
         curl -fsSL https://get.k3s.io | sh -s - server
+        echo "alias k=kubectl"> /etc/profile.d/k.sh
         ;;
     agent)
         curl -fsSL https://get.k3s.io | sh -s - agent

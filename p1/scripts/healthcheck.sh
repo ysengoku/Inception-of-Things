@@ -73,9 +73,6 @@ check "kubectl works without permission warning" \
 check "all pods Running or Completed" \
     on "$SERVER" "! kubectl get pods -A --no-headers | grep -vE 'Running|Completed'"
 
-echo "== Server memory (info)" \
-    on "$SERVER" "free -m | sed -n '1,3p'; uptime"
-
 echo
 echo "Result: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
