@@ -25,6 +25,8 @@ Vagrant is a tool that creates and configures virtual machines from a single fil
 
 ## Requirements
 
+### Networking
+
 ## Usage
 
 ```bash
@@ -53,4 +55,4 @@ kubectl get nodes -o wide
 ip a show enp0s8
 ```
 
-
+## Testing

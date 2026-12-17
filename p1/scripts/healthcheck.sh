@@ -2,6 +2,7 @@
 set -u
 cd "$(dirname "$0")/.."   # p1/, where the Vagrantfile is
 
+USER="yusengok"
 SERVER="${USER}S"
 WORKER="${USER}SW"
 SERVER_IP="192.168.56.110"

@@ -32,7 +32,7 @@ Candidates checked (November 2026):
 |---|---|
 | Ubuntu | ❌ Official Vagrant boxes only for 22.04, which isn't the latest version |
 | Rocky Linux / AlmaLinux 10 | ❌ Kernel panic at boot: they require the x86-64-v3 CPU level (including FMA), and VirtualBox 7.0 doesn't pass FMA through to the VM |
-| Debian 13 / Arch Linux | ❌ Vagrant boxes only on the HashiCorp registry |
+| Debian 13 / Arch Linux | ❌ Vagrant boxes only on the HashiCorp registry (not guaranteed after 2026.) |
 | openSUSE Leap 16 / Tumbleweed | ❌ Vagrant boxes only for libvirt, none for VirtualBox |
 | **Fedora 45** | ✅ Meets all requirements |
 
