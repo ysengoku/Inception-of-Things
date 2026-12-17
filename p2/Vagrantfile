@@ -1,0 +1,43 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+VM_BOX = "fedora/45"
+VM_BOX_URL = "https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/x86_64/images/Fedora-Cloud-Base-Vagrant-VirtualBox-45-1.4.x86_64.vagrant.virtualbox.box"
+VM_BOX_CHECKSUM = "19635c83a2b4f78b9cc04ac57aee9677f96ea5cb4f88938b9374b82d92c0bfa8"
+VM_BOX_CHECKSUM_TYPE = "sha256"
+
+USERNAME = "yusengok"
+SERVER_NAME = "#{USERNAME}S"
+SERVER_IP = "192.168.56.110"
+
+# All Vagrant configuration is done below. The "2" in Vagrant.configure
+# configures the configuration version (we support older styles for
+# backwards compatibility). Please don't change it unless you know what
+# you're doing.
+Vagrant.configure("2") do |config|
+  # Every Vagrant development environment requires a box.
+  config.vm.box = VM_BOX
+  # Box source
+  config.vm.box_url = VM_BOX_URL
+  # Vagrant checks the downloaded file against the checksum, so a
+  # corrupted or tampered file is rejected.
+  config.vm.box_download_checksum = VM_BOX_CHECKSUM
+  config.vm.box_download_checksum_type = VM_BOX_CHECKSUM_TYPE
+
+  config.vm.define SERVER_NAME do |s|
+    s.vm.hostname = SERVER_NAME
+    s.vm.network "private_network", ip: SERVER_IP, auto_config: false
+    s.vm.provider "virtualbox" do |vb|
+      vb.name = SERVER_NAME
+      vb.memory = "2048"
+      vb.cpus = "2"
+      # large pages cut the page-table overhead when VirtualBox runs inside a VM. That overhead made the school setup 43 times slower.
+      # paravirtprovider kvm gives the Linux guest an interface it knows how to use efficiently.
+      vb.customize ["modifyvm", :id, "--large-pages", "on", "--paravirtprovider", "kvm"]
+    end
+    s.vm.provision "shell", inline: "nmcli con add type ethernet ifname enp0s8 con-name private ipv4.method manual ipv4.addresses #{SERVER_IP}/24 && nmcli con up private"
+    # installs k3s in server mode.
+    # It passes NODE_IP, so that k3s uses the private network, not the NAT card.
+    s.vm.provision "shell", path: "provision.sh", args: ["server"], env: { "NODE_IP" => SERVER_IP }
+  end
+end
