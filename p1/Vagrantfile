@@ -48,7 +48,7 @@ Vagrant.configure("2") do |config|
     s.vm.provision "file", source: "confs/server.yaml", destination: "/tmp/k3s-config.yaml"
     # installs k3s in server mode.
     # It passes NODE_IP, so that k3s uses the private network, not the NAT card.
-    s.vm.provision "shell", path: "provision.sh", args: ["server"], env: { "NODE_IP" => SERVER_IP, "K3S_TOKEN" => K3S_TOKEN }
+    s.vm.provision "shell", path: "scripts/provision.sh", args: ["server"], env: { "NODE_IP" => SERVER_IP, "K3S_TOKEN" => K3S_TOKEN }
   end
 
   config.vm.define WORKER_NAME do |sw|
@@ -64,6 +64,6 @@ Vagrant.configure("2") do |config|
     sw.vm.provision "file", source: "confs/agent.yaml", destination: "/tmp/k3s-config.yaml"
     # installs k3s in agent mode.
     # It passes SERVER_IP as well, so it knows where to join.
-    sw.vm.provision "shell", path: "provision.sh", args: ["agent"], env: { "NODE_IP" => WORKER_IP, "SERVER_IP" => SERVER_IP, "K3S_TOKEN" => K3S_TOKEN }
+    sw.vm.provision "shell", path: "scripts/provision.sh", args: ["agent"], env: { "NODE_IP" => WORKER_IP, "SERVER_IP" => SERVER_IP, "K3S_TOKEN" => K3S_TOKEN }
   end
 end
