@@ -2,5 +2,4 @@ flannel-iface: enp0s8
 write-kubeconfig-mode: "0644"   # lets the vagrant user run kubectl without sudo
 disable:
   - metrics-server
-  - servicelb
   - local-storage

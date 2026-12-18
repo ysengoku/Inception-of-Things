@@ -22,7 +22,7 @@ pods: ## List all pods
 	vagrant ssh $(SERVER_NAME) -c "kubectl get pods -A"
 
 check: ## Run the full health check
-	./scripts/healthcheck.ssh
+	./scripts/healthcheck.sh
 
 ssh-server: ## SSH into the server
 	vagrant ssh $(SERVER_NAME)
